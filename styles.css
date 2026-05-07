@@ -1,3 +1,104 @@
 body {
     font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf4ff, #f8fbff);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.contenedor {
+    width: 600px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.descripcion {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #bfc9d9;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 6px rgba(52, 152, 219, 0.45);
+}
+
+button {
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2471a3;
+}
+
+#mensaje {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.seccion-lista {
+    margin-top: 30px;
+}
+
+.seccion-lista h2 {
+    text-align: center;
+    color: #34495e;
+}
+
+.tarjeta-contacto {
+    background-color: #f8fbff;
+    border: 1px solid #d6eaf8;
+    border-left: 6px solid #3498db;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.tarjeta-contacto h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.tarjeta-contacto p {
+    margin: 6px 0;
+    color: #555;
+}
+
+.btn-eliminar {
+    margin-top: 10px;
+    background-color: #e74c3c;
+}
+
+.btn-eliminar:hover {
+    background-color: #c0392b;
 }
