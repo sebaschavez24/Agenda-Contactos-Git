@@ -12,8 +12,22 @@ formulario.addEventListener("submit", function(event) {
     let correo = document.getElementById("correo").value.trim();
 
     if (nombre === "" || telefono === "" || correo === "") {
-        mensaje.innerText = "Debe completar todos los campos.";
-        mensaje.style.color = "red";
+        mostrarMensaje("Debe completar todos los campos.", "red");
+        return;
+    }
+
+    if (nombre.length < 3) {
+        mostrarMensaje("El nombre debe tener al menos 3 caracteres.", "red");
+        return;
+    }
+
+    if (telefono.length < 6) {
+        mostrarMensaje("El teléfono debe tener al menos 6 dígitos.", "red");
+        return;
+    }
+
+    if (!correo.includes("@") || !correo.includes(".")) {
+        mostrarMensaje("Ingrese un correo electrónico válido.", "red");
         return;
     }
 
@@ -25,8 +39,7 @@ formulario.addEventListener("submit", function(event) {
 
     contactos.push(contacto);
 
-    mensaje.innerText = "Contacto agregado correctamente.";
-    mensaje.style.color = "green";
+    mostrarMensaje("Contacto agregado correctamente.", "green");
 
     formulario.reset();
 
@@ -35,6 +48,11 @@ formulario.addEventListener("submit", function(event) {
 
 function mostrarContactos() {
     listaContactos.innerHTML = "";
+
+    if (contactos.length === 0) {
+        listaContactos.innerHTML = "<p class='sin-contactos'>No hay contactos registrados.</p>";
+        return;
+    }
 
     contactos.forEach(function(contacto, indice) {
         let tarjeta = document.createElement("div");
@@ -54,8 +72,14 @@ function mostrarContactos() {
 function eliminarContacto(indice) {
     contactos.splice(indice, 1);
 
-    mensaje.innerText = "Contacto eliminado correctamente.";
-    mensaje.style.color = "green";
+    mostrarMensaje("Contacto eliminado correctamente.", "green");
 
     mostrarContactos();
 }
+
+function mostrarMensaje(texto, color) {
+    mensaje.innerText = texto;
+    mensaje.style.color = color;
+}
+
+mostrarContactos();

@@ -102,3 +102,8 @@ button:hover {
 .btn-eliminar:hover {
     background-color: #c0392b;
 }
+.sin-contactos {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
