@@ -44,8 +44,18 @@ function mostrarContactos() {
             <h3>${contacto.nombre}</h3>
             <p><strong>Teléfono:</strong> ${contacto.telefono}</p>
             <p><strong>Correo:</strong> ${contacto.correo}</p>
+            <button class="btn-eliminar" onclick="eliminarContacto(${indice})">Eliminar</button>
         `;
 
         listaContactos.appendChild(tarjeta);
     });
+}
+
+function eliminarContacto(indice) {
+    contactos.splice(indice, 1);
+
+    mensaje.innerText = "Contacto eliminado correctamente.";
+    mensaje.style.color = "green";
+
+    mostrarContactos();
 }
