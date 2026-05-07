@@ -30,5 +30,22 @@ formulario.addEventListener("submit", function(event) {
 
     formulario.reset();
 
-    console.log(contactos);
+    mostrarContactos();
 });
+
+function mostrarContactos() {
+    listaContactos.innerHTML = "";
+
+    contactos.forEach(function(contacto, indice) {
+        let tarjeta = document.createElement("div");
+        tarjeta.classList.add("tarjeta-contacto");
+
+        tarjeta.innerHTML = `
+            <h3>${contacto.nombre}</h3>
+            <p><strong>Teléfono:</strong> ${contacto.telefono}</p>
+            <p><strong>Correo:</strong> ${contacto.correo}</p>
+        `;
+
+        listaContactos.appendChild(tarjeta);
+    });
+}
