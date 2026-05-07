@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contactos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="contenedor">
+        <h1>Agenda de Contactos</h1>
+        <p class="descripcion">
+            Aplicación web para registrar, mostrar y eliminar contactos.
+        </p>
+
+        <form id="formContacto">
+            <input type="text" id="nombre" placeholder="Nombre del contacto">
+            <input type="text" id="telefono" placeholder="Número de teléfono">
+            <input type="email" id="correo" placeholder="Correo electrónico">
+
+            <button type="submit">Agregar contacto</button>
+        </form>
+
+        <p id="mensaje"></p>
+
+        <section class="seccion-lista">
+            <h2>Lista de contactos</h2>
+            <div id="listaContactos"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
